@@ -4,7 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"os"
-	"webtyp.com/update/keyless"
+	"webtyp.com/update"
 )
 
 //go:embed go_version.conf
@@ -30,13 +30,13 @@ type Tool struct {
 	DependsOn     string // "" = no dependency; "git" = requires git installed first
 	// Signer is the workflow whose keyless signature the release must carry (Binary only, required): a release
 	// whose checksums it did not sign is never installed.
-	Signer keyless.Workflow
+	Signer update.Workflow
 }
 
 // WebtypTool is the one declaration of the webtyp binary's distribution: the public repository its releases live in
 // and the release workflow whose keyless signature they must carry. The self-update (webtyp.com/app) reads it too.
 var WebtypTool = Tool{Mode: Binary, Name: "webtyp", Source: "https://github.com/webtyp/app", Version: "", Required: true,
-	Signer: keyless.ReleaseOf("webtyp/core")}
+	Signer: update.ReleaseOf("webtyp/core")}
 
 var Tools = []Tool{
 	{Mode: GoInstall, Name: "tinygoinstall", Label: "TinyGo", Source: "webtyp.com/tinygo/cmd/tinygoinstall", ModuleVersion: "v0.0.7", Version: "0.40.1", VerifyBinary: "tinygo", Required: true},

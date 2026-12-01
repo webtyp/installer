@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"webtyp.com/update"
-	"webtyp.com/update/keyless"
 )
 
 // The installer's own distribution: install.sh and install.ps1 download it from InstallerRepo's releases and run it
@@ -36,7 +35,7 @@ const (
 
 // InstallScriptSh is scripts/install.sh: Linux and macOS.
 func InstallScriptSh() string {
-	signer := keyless.ReleaseOf(InstallerRepo)
+	signer := update.ReleaseOf(InstallerRepo)
 	var pins strings.Builder
 	for _, t := range update.ReleaseTargets {
 		if t.GOOS == "windows" {
@@ -73,9 +72,7 @@ curl -fsSL -o "$WORK/cosign" "` + cosignRelease + CosignVersion + `/cosign-$OS-$
 [ "$(sha256 "$WORK/cosign")" = "$COSIGN_SHA" ] || { echo "cosign does not match its pinned sha256" >&2; exit 1; }
 chmod +x "$WORK/cosign"
 
-"$WORK/cosign" verify-blob --bundle "$WORK/` + update.ChecksumsBundleAsset + `" \
-  --certificate-identity "` + signer.Identity("$TAG") + `" \
-  --certificate-oidc-issuer ` + keyless.GitHubActionsIssuer + ` "$WORK/` + update.ChecksumsAsset + `"
+` + signer.CosignVerify(`"$WORK/cosign"`, `"$WORK/`+update.ChecksumsBundleAsset+`"`, `"$WORK/`+update.ChecksumsAsset+`"`, "$TAG") + `
 WANT=$(awk -v f="$BIN" '$2 == f {print $1}' "$WORK/` + update.ChecksumsAsset + `")
 [ -n "$WANT" ] && [ "$(sha256 "$WORK/$BIN")" = "$WANT" ] || { echo "$BIN does not match the signed checksums" >&2; exit 1; }
 
@@ -86,7 +83,7 @@ chmod +x "$WORK/$BIN"
 
 // InstallScriptPs1 is scripts/install.ps1: Windows (amd64; ARM64 runs it emulated).
 func InstallScriptPs1() string {
-	signer := keyless.ReleaseOf(InstallerRepo)
+	signer := update.ReleaseOf(InstallerRepo)
 	win := update.Target{GOOS: "windows", GOARCH: "amd64"}
 	bin := update.AssetName(InstallerCmd, win)
 	return scriptHeaderPs1 + `$ErrorActionPreference = "Stop"
@@ -109,7 +106,7 @@ try {
     Invoke-WebRequest -Uri "` + cosignRelease + CosignVersion + `/` + update.AssetName("cosign", win) + `" -OutFile $cosign
     if ((Get-FileHash $cosign -Algorithm SHA256).Hash.ToLower() -ne "` + cosignSHA256[win] + `") { throw "cosign does not match its pinned sha256" }
 
-    & $cosign verify-blob --bundle $bundle --certificate-identity "` + signer.Identity("$tag") + `" --certificate-oidc-issuer ` + keyless.GitHubActionsIssuer + ` $sums
+    & ` + signer.CosignVerify("$cosign", "$bundle", "$sums", "$tag") + `
     if ($LASTEXITCODE -ne 0) { throw "the installer release is not signed by ` + InstallerRepo + `'s release workflow" }
     $want = Get-Content $sums | ForEach-Object { $f = $_ -split '\s+'; if ($f[1] -eq $bin) { $f[0] } }
     if (-not $want -or (Get-FileHash $binPath -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "$bin does not match the signed checksums" }

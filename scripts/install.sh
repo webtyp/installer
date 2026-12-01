@@ -34,9 +34,7 @@ curl -fsSL -o "$WORK/cosign" "https://github.com/sigstore/cosign/releases/downlo
 [ "$(sha256 "$WORK/cosign")" = "$COSIGN_SHA" ] || { echo "cosign does not match its pinned sha256" >&2; exit 1; }
 chmod +x "$WORK/cosign"
 
-"$WORK/cosign" verify-blob --bundle "$WORK/checksums.txt.sigstore.json" \
-  --certificate-identity "https://github.com/webtyp/installer/.github/workflows/release.yml@refs/tags/$TAG" \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com "$WORK/checksums.txt"
+"$WORK/cosign" verify-blob --bundle "$WORK/checksums.txt.sigstore.json" --certificate-identity "https://github.com/webtyp/installer/.github/workflows/release.yml@refs/tags/$TAG" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$WORK/checksums.txt"
 WANT=$(awk -v f="$BIN" '$2 == f {print $1}' "$WORK/checksums.txt")
 [ -n "$WANT" ] && [ "$(sha256 "$WORK/$BIN")" = "$WANT" ] || { echo "$BIN does not match the signed checksums" >&2; exit 1; }
 

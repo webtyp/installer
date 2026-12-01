@@ -4,8 +4,8 @@ go 1.27.4
 
 require (
 	webtyp.com/ghaction v0.1.2
-	webtyp.com/gorelease v0.1.33
-	webtyp.com/update v0.0.12
+	webtyp.com/gorelease v0.1.35
+	webtyp.com/update v0.0.13
 )
 
 require (

@@ -3,7 +3,7 @@ package installer
 import (
 	"os"
 
-	"webtyp.com/update/keyless"
+	"webtyp.com/update"
 )
 
 // Deps — all external operations behind interfaces for testability
@@ -14,5 +14,5 @@ type Deps struct {
 	RemoveFile func(path string) error                                // os.Remove
 	LookPath   func(name string) (string, error)                      // exec.LookPath
 	// VerifyRelease checks that bundle signs sums for signer at tag (keyless.Verify). Required by Binary mode.
-	VerifyRelease func(sums, bundle []byte, signer keyless.Workflow, tag string) error
+	VerifyRelease func(sums, bundle []byte, signer update.Workflow, tag string) error
 }

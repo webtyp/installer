@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"webtyp.com/update/keyless"
+	"webtyp.com/update"
 )
 
 // EXPECTED: the catalog installs the `webtyp` binary from the public
@@ -32,14 +32,14 @@ func TestTools_WebTypFromAppRepo(t *testing.T) {
 	if found.Source != "https://github.com/webtyp/app" {
 		t.Errorf("webtyp must be sourced from webtyp/app, got %q", found.Source)
 	}
-	if found.Signer != (keyless.Workflow{Repo: "webtyp/core", File: "release.yml"}) {
+	if found.Signer != (update.Workflow{Repo: "webtyp/core", File: "release.yml"}) {
 		t.Errorf("webtyp releases must be accepted only with the release workflow's signature, got %+v", found.Signer)
 	}
 }
 
-var testSigner = keyless.Workflow{Repo: "acme/core", File: "release.yml"}
+var testSigner = update.Workflow{Repo: "acme/core", File: "release.yml"}
 
-func acceptRelease(sums, bundle []byte, signer keyless.Workflow, tag string) error { return nil }
+func acceptRelease(sums, bundle []byte, signer update.Workflow, tag string) error { return nil }
 
 // releaseRoutes serves a release whose asset matches checksums.txt, with bundle as its signature.
 func releaseRoutes(bin []byte, bundle string) func(string) ([]byte, error) {
@@ -66,11 +66,11 @@ func releaseRoutes(bin []byte, bundle string) func(string) ([]byte, error) {
 // even when the binary matches checksums.txt; the verifier gets the signer and the tag being installed.
 func TestInstallBinary_RefusesForgedSignature(t *testing.T) {
 	tool := Tool{Mode: Binary, Name: "webtyp", Source: "https://github.com/webtyp/app", Version: "0.3.0", Signer: testSigner}
-	var gotSigner keyless.Workflow
+	var gotSigner update.Workflow
 	var gotTag string
 	d := &Deps{
 		Download: releaseRoutes([]byte("attacker-binary"), "forged"),
-		VerifyRelease: func(sums, bundle []byte, signer keyless.Workflow, tag string) error {
+		VerifyRelease: func(sums, bundle []byte, signer update.Workflow, tag string) error {
 			gotSigner, gotTag = signer, tag
 			return errors.New("signature rejected")
 		},
