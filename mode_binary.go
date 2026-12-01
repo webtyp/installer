@@ -2,6 +2,7 @@ package installer
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -12,8 +13,20 @@ import (
 	"webtyp.com/update"
 )
 
+// Errors of InstallBinary that are wiring mistakes, not network failures.
+var (
+	ErrUnsignedTool = errors.New("installer: a Binary tool needs a Signer; an unsigned release is never installed")
+	ErrNoVerifier   = errors.New("installer: Deps.VerifyRelease is required to install a Binary tool")
+)
+
 // InstallBinary handles the installation of tools from GitHub releases.
 func (ins *Installer) InstallBinary(t Tool, d *Deps) error {
+	if t.Signer.Repo == "" || t.Signer.File == "" {
+		return ErrUnsignedTool
+	}
+	if d.VerifyRelease == nil {
+		return ErrNoVerifier
+	}
 	version := t.Version
 	if version == "" {
 		v, err := update.ResolveLatestVersion(t.Source, d.Download)
@@ -39,10 +52,17 @@ func (ins *Installer) InstallBinary(t Tool, d *Deps) error {
 		return fmt.Errorf("download failed from %s: %w", url, err)
 	}
 
-	// #1 SECURITY: Verify checksum
-	sums, err := d.Download(base + "/checksums.txt")
+	// #1 SECURITY: the release workflow signed the checksums (keyless), then the asset matches them
+	sums, err := d.Download(base + "/" + update.ChecksumsAsset)
 	if err != nil {
 		return fmt.Errorf("failed to download checksums: %w", err)
+	}
+	bundle, err := d.Download(base + "/" + update.ChecksumsBundleAsset)
+	if err != nil {
+		return fmt.Errorf("failed to download the checksums signature: %w", err)
+	}
+	if err := d.VerifyRelease(sums, bundle, t.Signer, "v"+version); err != nil {
+		return err
 	}
 	if err := update.VerifyChecksum(asset, data, sums); err != nil {
 		return err

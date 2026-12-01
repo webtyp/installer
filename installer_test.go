@@ -96,8 +96,9 @@ func TestVerify_Mismatch(t *testing.T) {
 
 func TestBinary_DownloadFail(t *testing.T) {
 	ins := New()
-	tool := Tool{Mode: Binary, Name: "mytool", Source: "https://github.com/org/mytool", Version: "1.0.0"}
+	tool := Tool{Mode: Binary, Name: "mytool", Source: "https://github.com/org/mytool", Version: "1.0.0", Signer: testSigner}
 	d := &Deps{
+		VerifyRelease: acceptRelease,
 		Download: func(url string) ([]byte, error) {
 			return nil, fmt.Errorf("network error")
 		},

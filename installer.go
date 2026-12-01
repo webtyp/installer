@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"os"
+	"webtyp.com/update/keyless"
 )
 
 //go:embed go_version.conf
@@ -12,9 +13,9 @@ var GoVersion string
 type Mode int
 
 const (
-	Script Mode = iota // download + exec external script
-	GoInstall          // go install source@version
-	Binary             // download GitHub release
+	Script    Mode = iota // download + exec external script
+	GoInstall             // go install source@version
+	Binary                // download GitHub release
 )
 
 type Tool struct {
@@ -27,11 +28,15 @@ type Tool struct {
 	VerifyBinary  string // binary to run for verification; defaults to Name if empty
 	Required      bool   // true = always install; false = prompt user
 	DependsOn     string // "" = no dependency; "git" = requires git installed first
+	// Signer is the workflow whose keyless signature the release must carry (Binary only, required): a release
+	// whose checksums it did not sign is never installed.
+	Signer keyless.Workflow
 }
 
 var Tools = []Tool{
 	{Mode: GoInstall, Name: "tinygoinstall", Label: "TinyGo", Source: "webtyp.com/tinygo/cmd/tinygoinstall", ModuleVersion: "v0.0.7", Version: "0.40.1", VerifyBinary: "tinygo", Required: true},
-	{Mode: Binary, Name: "webtyp", Source: "https://github.com/webtyp/app", Version: "", Required: true},
+	{Mode: Binary, Name: "webtyp", Source: "https://github.com/webtyp/app", Version: "", Required: true,
+		Signer: keyless.Workflow{Repo: "webtyp/core", File: "release.yml"}}, // app.ReleaseSigner: the release workflow of webtyp/app's source
 }
 
 type Installer struct{}

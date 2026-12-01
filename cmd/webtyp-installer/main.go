@@ -8,6 +8,7 @@ import (
 
 	"webtyp.com/installer"
 	"webtyp.com/update"
+	"webtyp.com/update/keyless"
 )
 
 func main() {
@@ -19,7 +20,8 @@ func main() {
 		RunCmd: func(name string, args ...string) ([]byte, error) {
 			return exec.Command(name, args...).CombinedOutput()
 		},
-		Download: update.DefaultDownload,
+		Download:      update.DefaultDownload,
+		VerifyRelease: keyless.Verify,
 		WriteFile: func(path string, data []byte, perm os.FileMode) error {
 			return os.WriteFile(path, data, perm)
 		},
@@ -41,4 +43,3 @@ func main() {
 	res := ins.InstallAll(installer.Tools, selectedIdx, deps)
 	fmt.Printf("\nDone. %d installed, %d failed, %d skipped.\n", res.Installed, res.Failed, res.Skipped)
 }
-
