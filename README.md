@@ -19,7 +19,7 @@ irm https://raw.githubusercontent.com/webtyp/installer/main/scripts/install.ps1 
 
 ## What it does
 
-1. Downloads the latest `webtyp-installer` binary for your platform
+1. Downloads the latest `webtyp-installer` binary for your platform and runs it only after `cosign` (a pinned version, checked by sha256) verifies that `webtyp/installer`'s release workflow signed it for that tag (skill **binary-release**); the scripts are generated from `bootstrap.go`
 2. Shows an interactive checklist of optional tools
 3. Installs all required + selected tools (including Go/TinyGo) with progress spinner
 4. Verifies each tool after installation
