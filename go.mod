@@ -2,7 +2,7 @@ module webtyp.com/installer
 
 go 1.27.0
 
-require webtyp.com/update v0.0.11
+require webtyp.com/update v0.0.12
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect

@@ -355,5 +355,5 @@ webtyp.com/crypto v0.0.33 h1:9v2rsgNKvQHJHM/V+LMhlg5F3kxrf9/QGYSBhtcuQsk=
 webtyp.com/crypto v0.0.33/go.mod h1:shEARoNjC8yQ3uT3tW1IPlVFzv7eUinxnFBco8n6V1g=
 webtyp.com/fmt v1.0.2 h1:otV3cuFjSfn1c2s5l8nNd60+ycW5ffPgfptXHZLYGUM=
 webtyp.com/fmt v1.0.2/go.mod h1:FmTxx713R45J21kbH5JOmKGaaCap3fJPA9Yl2n4Ch7U=
-webtyp.com/update v0.0.11 h1:LxbgZM6fNMXwHjzbmKAe3nVFtWwrgcKRk4AFVkJbYqw=
-webtyp.com/update v0.0.11/go.mod h1:YM3XaMRjwJil+DGseU+6nZxmNs+zUTaOk6beqaQfeps=
+webtyp.com/update v0.0.12 h1:WecxoJZEaUXZ/1A9FuqfhdnURfQW6hTb07LgdrpOaPg=
+webtyp.com/update v0.0.12/go.mod h1:YM3XaMRjwJil+DGseU+6nZxmNs+zUTaOk6beqaQfeps=
