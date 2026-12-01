@@ -33,10 +33,14 @@ type Tool struct {
 	Signer keyless.Workflow
 }
 
+// WebtypTool is the one declaration of the webtyp binary's distribution: the public repository its releases live in
+// and the release workflow whose keyless signature they must carry. The self-update (webtyp.com/app) reads it too.
+var WebtypTool = Tool{Mode: Binary, Name: "webtyp", Source: "https://github.com/webtyp/app", Version: "", Required: true,
+	Signer: keyless.ReleaseOf("webtyp/core")}
+
 var Tools = []Tool{
 	{Mode: GoInstall, Name: "tinygoinstall", Label: "TinyGo", Source: "webtyp.com/tinygo/cmd/tinygoinstall", ModuleVersion: "v0.0.7", Version: "0.40.1", VerifyBinary: "tinygo", Required: true},
-	{Mode: Binary, Name: "webtyp", Source: "https://github.com/webtyp/app", Version: "", Required: true,
-		Signer: keyless.Workflow{Repo: "webtyp/core", File: "release.yml"}}, // app.ReleaseSigner: the release workflow of webtyp/app's source
+	WebtypTool,
 }
 
 type Installer struct{}

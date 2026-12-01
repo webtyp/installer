@@ -39,10 +39,7 @@ func (ins *Installer) InstallBinary(t Tool, d *Deps) error {
 	osStr := runtime.GOOS
 	archStr := runtime.GOARCH
 
-	asset := fmt.Sprintf("%s-%s-%s", t.Name, osStr, archStr)
-	if osStr == "windows" {
-		asset += ".exe"
-	}
+	asset := update.AssetName(t.Name, update.Target{GOOS: osStr, GOARCH: archStr})
 
 	base := fmt.Sprintf("%s/releases/download/v%s", t.Source, version)
 	url := fmt.Sprintf("%s/%s", base, asset)
