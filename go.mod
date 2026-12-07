@@ -116,7 +116,7 @@ require (
 	webtyp.com/router v0.5.17 // indirect
 	webtyp.com/selfupdate v0.0.23 // indirect
 	webtyp.com/sitec v0.2.124 // indirect
-	webtyp.com/svg v0.3.45 // indirect
+	webtyp.com/svg v0.3.46 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
