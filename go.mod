@@ -39,7 +39,7 @@ require (
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.7 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/html v0.0.36 // indirect
+	webtyp.com/html v0.0.41 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/input v0.2.18 // indirect
 	webtyp.com/js v0.1.12 // indirect
@@ -51,9 +51,9 @@ require (
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/pwa v0.2.61 // indirect
 	webtyp.com/router v0.5.25 // indirect
-	webtyp.com/selfupdate v0.0.67 // indirect
+	webtyp.com/selfupdate v0.0.68 // indirect
 	webtyp.com/sitec v0.2.139 // indirect
-	webtyp.com/svg v0.3.46 // indirect
+	webtyp.com/svg v0.3.55 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/webauthn v0.1.35 // indirect
