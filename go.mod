@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/ghaction v0.1.2
-	webtyp.com/gorelease v0.1.112
+	webtyp.com/gorelease v0.1.113
 	webtyp.com/update v0.0.17
 )
 
@@ -15,6 +15,8 @@ require (
 	golang.org/x/image v0.45.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
 	webtyp.com/await v0.1.3 // indirect
@@ -38,6 +40,7 @@ require (
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.8 // indirect
+	webtyp.com/git v0.0.14 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.42 // indirect
 	webtyp.com/image v0.1.38 // indirect
