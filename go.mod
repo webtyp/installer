@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/ghaction v0.1.2
-	webtyp.com/gorelease v0.1.128
+	webtyp.com/gorelease v0.1.129
 	webtyp.com/update v0.0.20
 )
 
@@ -27,18 +27,18 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
 	howett.net/plist v1.0.0 // indirect
-	webtyp.com/appkitc v0.0.179 // indirect
+	webtyp.com/appkitc v0.0.180 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
 	webtyp.com/await v0.1.3 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/color v0.1.24 // indirect
+	webtyp.com/color v0.1.25 // indirect
 	webtyp.com/command v0.0.4 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.9 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
-	webtyp.com/css v0.4.48 // indirect
+	webtyp.com/css v0.4.50 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/deploy v0.2.126 // indirect
 	webtyp.com/device v0.1.7 // indirect
@@ -50,7 +50,7 @@ require (
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/fmt v1.0.5 // indirect
+	webtyp.com/fmt v1.0.6 // indirect
 	webtyp.com/font v0.0.8 // indirect
 	webtyp.com/git v0.0.16 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
@@ -58,7 +58,7 @@ require (
 	webtyp.com/gorun v0.0.29 // indirect
 	webtyp.com/html v0.0.42 // indirect
 	webtyp.com/image v0.1.40 // indirect
-	webtyp.com/input v0.2.20 // indirect
+	webtyp.com/input v0.2.23 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.17 // indirect
@@ -72,7 +72,7 @@ require (
 	webtyp.com/securityevent v0.0.15 // indirect
 	webtyp.com/selfupdate v0.0.77 // indirect
 	webtyp.com/server v0.2.179 // indirect
-	webtyp.com/sitec v0.2.165 // indirect
+	webtyp.com/sitec v0.2.166 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.10 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
