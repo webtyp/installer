@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/ghaction v0.1.2
-	webtyp.com/gorelease v0.1.122
+	webtyp.com/gorelease v0.1.123
 	webtyp.com/update v0.0.20
 )
 
@@ -52,7 +52,7 @@ require (
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.8 // indirect
-	webtyp.com/git v0.0.15 // indirect
+	webtyp.com/git v0.0.16 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
