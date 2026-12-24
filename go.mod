@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/ghaction v0.1.2
-	webtyp.com/gorelease v0.1.131
+	webtyp.com/gorelease v0.1.132
 	webtyp.com/update v0.0.20
 )
 
@@ -27,7 +27,7 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
 	howett.net/plist v1.0.0 // indirect
-	webtyp.com/appkitc v0.0.181 // indirect
+	webtyp.com/appkitc v0.0.182 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
 	webtyp.com/await v0.1.3 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
@@ -67,12 +67,12 @@ require (
 	webtyp.com/model v0.2.39 // indirect
 	webtyp.com/modfind v0.0.12 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/pwa v0.2.76 // indirect
+	webtyp.com/pwa v0.2.77 // indirect
 	webtyp.com/router v0.5.31 // indirect
 	webtyp.com/securityevent v0.0.15 // indirect
 	webtyp.com/selfupdate v0.0.77 // indirect
-	webtyp.com/server v0.2.180 // indirect
-	webtyp.com/sitec v0.2.168 // indirect
+	webtyp.com/server v0.2.181 // indirect
+	webtyp.com/sitec v0.2.169 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.10 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
