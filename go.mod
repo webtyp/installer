@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/ghaction v0.1.2
-	webtyp.com/gorelease v0.1.139
+	webtyp.com/gorelease v0.3.1
 	webtyp.com/update v0.0.20
 )
 
@@ -41,7 +41,7 @@ require (
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/css v0.4.53 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
-	webtyp.com/deploy v0.2.128 // indirect
+	webtyp.com/deploy v0.4.0 // indirect
 	webtyp.com/device v0.1.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
 	webtyp.com/env v0.1.13 // indirect
@@ -71,9 +71,9 @@ require (
 	webtyp.com/pwa v0.3.0 // indirect
 	webtyp.com/router v0.5.32 // indirect
 	webtyp.com/securityevent v0.0.16 // indirect
-	webtyp.com/selfupdate v0.0.77 // indirect
+	webtyp.com/selfupdate v0.4.0 // indirect
 	webtyp.com/server v0.2.182 // indirect
-	webtyp.com/sitec v0.2.171 // indirect
+	webtyp.com/sitec v0.2.172 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.10 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
